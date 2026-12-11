@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "引用本卷请用下列信息。"
+title: "润泽说 道可道之弟子规"
+type: book
+version: 0.1.0
+date-released: 2026-12-11
+repository-code: "https://github.com/q1z2q3-debug/daokedao-dizigui"
+url: "https://q1z2q3-debug.github.io/daokedao-dizigui/"
+authors:
+  - family-names: "乔"
+    given-names: "忠"
+    alias: "润泽"
+keywords: ["弟子规", "蒙学", "三字韵语", "儿童读本", "道可道"]
+abstract: "《弟子规》全卷四十七课蒙学读本：一课八句，拼音逐字对齐；儿童版说事、做一件、认三字；家长版讲义与分寸边界；一课一主图、一书法栏。"
