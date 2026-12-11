@@ -207,8 +207,180 @@ def s023():
     S.seal(im); out(im, "023")
 
 
+
+# ---------------------------------------------------------------- 信章新物
+def letter(im, d, cx, cy, w=170, h=110, col=(240, 234, 218)):
+    """一封已封好的信：信封＋封口折线＋一枚小印。"""
+    S.shadow_blob(im, cx, cy + h * 0.55, w * 0.6, a=26)
+    pts = [(cx - w / 2, cy - h / 2), (cx + w / 2, cy - h / 2),
+           (cx + w / 2, cy + h / 2), (cx - w / 2, cy + h / 2)]
+    S.poly(im, d, pts, col, S.INK, 3, seed=401)
+    S.ink(d, [(cx - w / 2 + 6, cy - h / 2 + 6), (cx, cy + 4), (cx + w / 2 - 6, cy - h / 2 + 6)],
+          3, (120, 108, 92), seed=402)
+    d.rectangle([cx + w * 0.18, cy - h * 0.04, cx + w * 0.34, cy + h * 0.12], fill=(176, 92, 72))
+    S.ink(d, [(cx + w * 0.18, cy - h * 0.04), (cx + w * 0.34, cy + h * 0.12)], 2, S.INK, seed=403)
+
+
+def inkstone(im, d, cx, y, r=44):
+    """砚台＋一支搁着的笔。"""
+    S.shadow_blob(im, cx, y + 8, r * 1.2, a=22)
+    d.ellipse([cx - r, y - r * 0.42, cx + r, y + r * 0.42], fill=(74, 78, 80))
+    d.ellipse([cx - r * 0.72, y - r * 0.28, cx + r * 0.72, y + r * 0.26], fill=(52, 54, 56))
+    S.ink(d, [(cx - r, y - r * 0.42), (cx + r, y + r * 0.42)], 3, S.INK, seed=411)
+    # 笔：杆＋笔头
+    d.line([(cx + r * 0.2, y - 6), (cx + r * 1.6, y - 40)], fill=(146, 110, 74), width=6)
+    d.polygon([(cx + r * 1.6, y - 40), (cx + r * 1.9, y - 52), (cx + r * 1.72, y - 30)], fill=(58, 50, 44))
+
+
+def book_open(im, d, cx, y, w=300, h=86):
+    """摊开的书：两页带弧，压一道书脊。"""
+    S.shadow_blob(im, cx, y + h * 0.6, w * 0.62, a=22)
+    left = [(cx - w / 2, y - h * 0.5), (cx - 8, y - h * 0.5 - 6), (cx - 8, y + h * 0.5), (cx - w / 2, y + h * 0.5 - 4)]
+    right = [(cx + 8, y - h * 0.5 - 6), (cx + w / 2, y - h * 0.5), (cx + w / 2, y + h * 0.5 - 4), (cx + 8, y + h * 0.5)]
+    S.poly(im, d, left, (244, 238, 222), S.INK, 3, seed=421)
+    S.poly(im, d, right, (246, 240, 226), S.INK, 3, seed=422)
+    for i in range(6):
+        yy = y - h * 0.3 + i * h * 0.12
+        S.ink(d, [(cx - w * 0.28, yy), (cx - w * 0.12, yy - 2)], 2, (150, 138, 120), seed=423 + i, amp=1)
+        S.ink(d, [(cx + w * 0.10, yy), (cx + w * 0.30, yy - 2)], 2, (150, 138, 120), seed=431 + i, amp=1)
+
+
+def scroll_on_wall(im, d, cx, cy, w=320, h=400):
+    """墙上一幅立轴：天头、地头、画心（假字，不写正文）。"""
+    d.rectangle([cx - w / 2 - 12, cy - h / 2, cx + w / 2 + 12, cy + h / 2], fill=(214, 200, 172))
+    S.ink(d, [(cx - w / 2 - 12, cy - h / 2), (cx + w / 2 + 12, cy - h / 2)], 4, S.INK, seed=441)
+    d.rectangle([cx - w / 2, cy - h / 2 + 26, cx + w / 2, cy + h / 2 - 26], fill=(240, 233, 214))
+    rr = random.Random(443)
+    for col in range(3):
+        for row in range(7):
+            x = cx - w * 0.28 + col * w * 0.28
+            y = cy - h * 0.30 + row * h * 0.10
+            d.line([(x, y - 8), (x + rr.uniform(-1, 1), y + 8)], fill=(58, 50, 44), width=4)
+            d.line([(x - 5, y + 3), (x + 5, y + 6)], fill=(58, 50, 44), width=2)
+    # 轴头
+    for yy in (cy - h / 2 - 6, cy + h / 2 + 6):
+        d.rectangle([cx - w / 2 - 22, yy - 10, cx + w / 2 + 22, yy + 10], fill=(140, 104, 70))
+
+
+def broom(im, d, x, feet_y, h=300):
+    """扫帚：杆、扎绳、鬃。"""
+    top = (x + 22, feet_y - h)
+    bot = (x - 10, feet_y - 40)
+    d.line([top, bot], fill=(150, 116, 78), width=8)
+    S.ink(d, [(x - 8, feet_y - 60), (x - 30, feet_y - 6), (x + 18, feet_y - 4), (x + 6, feet_y - 58)],
+          5, (168, 140, 96), close=True, seed=451)
+    rr = random.Random(452)
+    for i in range(9):
+        xx = x - 26 + i * 5
+        d.line([(xx, feet_y - 12), (xx + rr.uniform(-4, 4), feet_y + 14)], fill=(176, 148, 104), width=2)
+    S.ink(d, [(x - 4, feet_y - 74), (x + 8, feet_y - 74)], 4, (110, 84, 56), seed=453)
+
+
+def shards(im, d, cx, cy, n=9, seed=461):
+    """碎瓷：一片一片的弧角，带釉光。"""
+    rr = random.Random(seed)
+    for i in range(n):
+        x = cx + rr.uniform(-150, 150); y = cy + rr.uniform(-46, 46)
+        w = rr.uniform(16, 40); h = rr.uniform(10, 26)
+        pts = [(x, y), (x + w, y - h * 0.4), (x + w * 0.8, y + h), (x - w * 0.3, y + h * 0.8)]
+        S.poly(im, d, pts, (238, 232, 216), (120, 108, 96), 2, seed=462 + i)
+        d.line([(x + 3, y + 2), (x + w * 0.6, y + h * 0.4)], fill=(250, 246, 234), width=2)
+
+
+def s024():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1120)
+    S.table(im, d, 760, 1010, w=520, h=150)
+    letter(im, d, 690, 918, w=140, h=80)
+    inkstone(im, d, 900, 962, r=40)
+    S.child(im, d, 300, 1490, h=500, cloth=(150, 160, 138))
+    S.caption(d, "信 · 一", "二十四", ["凡出言　信为先　诈与妄　奚可焉",
+                                     "话说多　不如少　惟其是　勿佞巧"], "一封写好的信，压在砚台边")
+    S.seal(im); out(im, "024")
+
+
+def s025():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1100)
+    S.table(im, d, 700, 1150, w=470, h=120)
+    S.cup(im, d, 640, 1128, r=22)
+    S.cup(im, d, 760, 1132, r=22)
+    S.child(im, d, 460, 1470, h=410, cloth=(176, 132, 104))
+    S.child(im, d, 960, 1470, h=410, cloth=(120, 136, 156))
+    S.ink(d, [(560, 1240), (620, 1236), (640, 1218)], 3, (120, 106, 90), seed=471)
+    S.caption(d, "信 · 二", "二十五", ["奸巧语　秽污词　市井气　切戒之",
+                                     "见未真　勿轻言　知未的　勿轻传"], "两只杯，话说到点子上")
+    S.seal(im); out(im, "025")
+
+
+def s026():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1110)
+    S.window(d, 780, 300, 360, 400)
+    S.child(im, d, 820, 1470, h=430, cloth=(150, 166, 176), seed=73)
+    S.ink(d, [(748, 1268), (716, 1206)], 13, (150, 166, 176), seed=481)
+    d.ellipse([700, 1196, 730, 1218], fill=(198, 162, 136))
+    paper_slip(im, d, 664, 1116, w=86, h=116)
+    S.child(im, d, 380, 1460, h=380, cloth=(170, 160, 140), seed=74)
+    S.caption(d, "信 · 三", "二十六", ["事非宜　勿轻诺　苟轻诺　进退错",
+                                     "凡道字　重且舒　勿急疾　勿模糊"], "一张没核实的纸，先别递出去")
+    S.seal(im); out(im, "026")
+
+
+def s027():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1120)
+    S.person(im, d, 1010, 1460, h=650, cloth=(112, 122, 134), back=False)
+    S.chest_small(im, d, 1040, 1030, w=150, h=110)
+    S.child(im, d, 420, 1470, h=430, cloth=(176, 132, 104))
+    S.ink(d, [(500, 1230), (560, 1180), (600, 1140)], 13, (176, 132, 104), seed=482)
+    d.ellipse([590, 1126, 626, 1156], fill=(198, 162, 136))
+    S.caption(d, "信 · 四", "二十七", ["彼说长　此说短　不关己　莫闲管",
+                                     "见人善　即思齐　纵去远　以渐跻"], "递来的东西，先看清是什么")
+    S.seal(im); out(im, "027")
+
+
+def s028():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1100)
+    S.table(im, d, 760, 1050, w=500, h=140)
+    book_open(im, d, 730, 966, w=330, h=90)
+    S.child(im, d, 430, 1460, h=430, cloth=(150, 160, 138))
+    S.person(im, d, 1090, 1460, h=620, cloth=(92, 108, 124), back=True, arm="side")
+    S.caption(d, "信 · 五", "二十八", ["见人恶　即内省　有则改　无加警",
+                                     "唯德学　唯才艺　不如人　当自砺"], "一册摊开的书，两个人")
+    S.seal(im); out(im, "028")
+
+
+def s029():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1090)
+    S.person(im, d, 250, 1450, h=610, cloth=(104, 96, 84), back=True)
+    S.person(im, d, 520, 1450, h=590, cloth=(124, 112, 96), back=True)
+    S.child(im, d, 1010, 1470, h=450, cloth=(150, 166, 176), seed=76)
+    S.caption(d, "信 · 六", "二十九", ["若衣服　若饮食　不如人　勿生戚",
+                                     "闻过怒　闻誉乐　损友来　益友却"], "两个说闲话的，一个走开的")
+    S.seal(im); out(im, "029")
+
+
+def s030():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1120)
+    scroll_on_wall(im, d, 780, 480, w=300, h=400)
+    S.child(im, d, 560, 1480, h=440, cloth=(176, 132, 104))
+    S.caption(d, "信 · 七", "三十", ["闻誉恐　闻过欣　直谅士　渐相亲",
+                                   "无心非　名为错　有心非　名为恶"], "墙上一幅字，孩子仰头看")
+    S.seal(im); out(im, "030")
+
+
+def s031():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1100)
+    S.stool(im, d, 1000, 1290, w=150, h=110)
+    shards(im, d, 760, 1300)
+    S.child(im, d, 470, 1470, h=440, cloth=(150, 160, 138))
+    broom(im, d, 600, 1470, h=300)
+    S.caption(d, "信 · 八", "三十一", ["过能改　归于无　倘掩饰　增一辜"],
+              "碎了一只碗，扫干净就过去了——信章收在这里")
+    S.seal(im); out(im, "031")
+
+
 if __name__ == "__main__":
     no = sys.argv[1]
     {"015": s015, "016": s016, "017": s017, "018": s018, "019": s019,
-     "020": s020, "021": s021, "022": s022, "023": s023}[no]()
+     "020": s020, "021": s021, "022": s022, "023": s023,
+     "024": s024, "025": s025, "026": s026, "027": s027,
+     "028": s028, "029": s029, "030": s030, "031": s031}[no]()
     print("ok", no)
