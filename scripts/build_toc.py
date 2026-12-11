@@ -108,7 +108,7 @@ tr:hover td{{background:#fbf7ee}}
 <td class="ti"><a href="fulu.html">分寸与边界 · 四则旧礼的今日读法</a></td>
 <td class="au">四则</td><td class="band"></td></tr></table>
 
-<p class="foot">跟读音频 {n_audio} / {len(L)} 课（♪ 标记）　·　<a href="index.html">回卷首</a>　·　<a href="fulu.html">附册</a></p>
+<p class="foot">跟读音频 {n_audio} / {len(L)} 课（♪ 标记）　·　<a href="index.html">回卷首</a>　·　<a href="tongdu.html">全卷连读</a>　·　<a href="fulu.html">附册</a></p>
 </div></body></html>
 '''
 

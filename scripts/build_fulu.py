@@ -95,7 +95,7 @@ html = f'''<!doctype html>
 
 {''.join(cards)}
 
-<p class="foot"><a href="mulu.html">回目录</a>　·　<a href="index.html">回卷首</a></p>
+<p class="foot"><a href="mulu.html">回目录</a>　·　<a href="tongdu.html">全卷连读</a>　·　<a href="index.html">回卷首</a></p>
 </div></body></html>
 '''
 
