@@ -514,6 +514,141 @@ def s039():
     S.seal(im); out(im, "039")
 
 
+
+# ---------------------------------------------------------------- 末章新物
+def book_stack(im, d, cx, y, n=5, w=210):
+    """一摞书：错落叠起，脊上两道线。"""
+    S.shadow_blob(im, cx, y + 10, w * 0.6, a=24)
+    yy = y
+    rr = random.Random(601)
+    for i in range(n):
+        ww = w - i * 14
+        hh = 22
+        pts = [(cx - ww / 2, yy - hh), (cx + ww / 2, yy - hh),
+               (cx + ww / 2, yy), (cx - ww / 2, yy)]
+        S.poly(im, d, pts, (206, 190, 160) if i % 2 else (188, 168, 138), S.INK, 3, seed=602 + i)
+        S.ink(d, [(cx - ww / 2 + 6, yy - hh / 2), (cx + ww / 2 - 6, yy - hh / 2)], 2, (140, 120, 96), seed=611 + i, amp=1)
+        yy -= hh + 2
+
+
+def shelf(im, d, cx, y, w=520, h=620, rows=4):
+    """书架：两立柱、四层板，每层立几册书。"""
+    x0, x1 = cx - w // 2, cx + w // 2
+    S.shadow_blob(im, cx, y + 10, w * 0.55, a=26)
+    for xx in (x0, x1):
+        d.rectangle([xx - 12, y - h, xx + 12, y], fill=(146, 110, 74))
+        S.ink(d, [(xx - 12, y - h), (xx - 12, y)], 3, S.INK, seed=621)
+    rr = random.Random(622)
+    for r in range(rows):
+        yy = y - h + (r + 1) * h / rows
+        d.rectangle([x0, yy - 14, x1, yy], fill=(176, 137, 96))
+        S.ink(d, [(x0, yy), (x1, yy)], 3, S.INK, seed=623 + r)
+        xx = x0 + 26
+        while xx < x1 - 40:
+            bw = rr.uniform(22, 44)
+            bh = rr.uniform(80, 110)
+            col = (rr.choice([(176, 132, 104), (150, 160, 138), (120, 136, 156), (206, 190, 160)]))
+            d.rectangle([xx, yy - 14 - bh, xx + bw, yy - 14], fill=col)
+            S.ink(d, [(xx, yy - 14 - bh), (xx + bw, yy - 14 - bh), (xx + bw, yy - 14), (xx, yy - 14)], 2, S.INK, seed=631 + int(xx), close=True)
+            xx += bw + 6
+
+
+def notebook(im, d, cx, y, w=180, h=120):
+    """摊开的小札记本。"""
+    S.shadow_blob(im, cx, y + h * 0.55, w * 0.55, a=20)
+    left = [(cx - w / 2, y - h / 2), (cx - 4, y - h / 2 - 5), (cx - 4, y + h / 2), (cx - w / 2, y + h / 2 - 4)]
+    right = [(cx + 4, y - h / 2 - 5), (cx + w / 2, y - h / 2), (cx + w / 2, y + h / 2 - 4), (cx + 4, y + h / 2)]
+    S.poly(im, d, left, (242, 236, 218), S.INK, 3, seed=641)
+    S.poly(im, d, right, (246, 240, 224), S.INK, 3, seed=642)
+    for i in range(4):
+        yy = y - h * 0.28 + i * h * 0.16
+        S.ink(d, [(cx - w * 0.36, yy), (cx - w * 0.12, yy - 2)], 2, (146, 132, 112), seed=643 + i, amp=1)
+
+
+def s040():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1120)
+    S.child(im, d, 520, 1470, h=450, cloth=(176, 132, 104), seed=91)
+    S.child(im, d, 700, 1470, h=450, cloth=(120, 136, 156), seed=92)
+    S.child(im, d, 1030, 1470, h=450, cloth=(150, 160, 138), seed=93)
+    S.caption(d, "亲仁 · 一", "四十", ["同是人　类不齐　流俗众　仁者希",
+                                   "果仁者　人多畏　言不讳　色不媚"], "三个人，一个站得远些")
+    S.seal(im); out(im, "040")
+
+
+def s041():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1120)
+    S.child(im, d, 600, 1470, h=460, cloth=(176, 132, 104), seed=94)
+    S.child(im, d, 780, 1470, h=460, cloth=(150, 166, 176), seed=95)
+    S.ink(d, [(660, 1330), (720, 1330)], 8, (150, 160, 138), seed=651)
+    S.caption(d, "亲仁 · 二", "四十一", ["能亲仁　无限好　德日进　过日少",
+                                     "不亲仁　无限害　小人进　百事坏"], "并肩站一会儿，胜过十句劝")
+    S.seal(im); out(im, "041")
+
+
+def s042():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1120)
+    S.table(im, d, 780, 1040, w=520, h=150)
+    book_stack(im, d, 840, 962, n=5, w=210)
+    S.child(im, d, 420, 1470, h=450, cloth=(150, 160, 138))
+    broom(im, d, 1010, 1460, h=280)
+    S.caption(d, "余力学文 · 一", "四十二", ["不力行　但学文　长浮华　成何人",
+                                       "但力行　不学文　任己见　昧理真"], "一摞书，一把扫帚")
+    S.seal(im); out(im, "042")
+
+
+def s043():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1110)
+    S.table(im, d, 740, 1080, w=520, h=150)
+    book_open(im, d, 740, 985, w=340, h=96)
+    S.child(im, d, 430, 1470, h=450, cloth=(176, 132, 104))
+    S.caption(d, "余力学文 · 二", "四十三", ["读书法　有三到　心眼口　信皆要",
+                                       "方读此　勿慕彼　此未终　彼勿起"], "桌上只有一本书")
+    S.seal(im); out(im, "043")
+
+
+def s044():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1110)
+    S.table(im, d, 760, 1050, w=520, h=150)
+    book_open(im, d, 700, 955, w=300, h=90)
+    notebook(im, d, 920, 985, w=150, h=100)
+    inkstone(im, d, 760, 1000, r=30)
+    S.child(im, d, 440, 1470, h=450, cloth=(150, 166, 176))
+    S.caption(d, "余力学文 · 三", "四十四", ["宽为限　紧用功　工夫到　滞塞通",
+                                       "心有疑　随札记　就人问　求确义"], "一本书，一本札记，一个问题")
+    S.seal(im); out(im, "044")
+
+
+def s045():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1120)
+    S.table(im, d, 760, 1060, w=560, h=150)
+    book_stack(im, d, 640, 995, n=3, w=170)
+    inkstone(im, d, 860, 992, r=32)
+    S.child(im, d, 430, 1470, h=450, cloth=(176, 132, 104))
+    S.caption(d, "余力学文 · 四", "四十五", ["房室清　墙壁净　几案洁　笔砚正",
+                                       "墨磨偏　心不端　字不敬　心先病"], "案上三样，各在其位")
+    S.seal(im); out(im, "045")
+
+
+def s046():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1140)
+    shelf(im, d, 700, 1140, w=560, h=640, rows=4)
+    S.child(im, d, 300, 1490, h=440, cloth=(120, 136, 156))
+    S.caption(d, "余力学文 · 五", "四十六", ["列典籍　有定处　读看毕　还原处",
+                                       "虽有急　卷束齐　有缺坏　就补之"], "书有定处，人有定心")
+    S.seal(im); out(im, "046")
+
+
+def s047():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1120)
+    scroll_on_wall(im, d, 780, 470, w=300, h=400)
+    S.table(im, d, 780, 1080, w=460, h=140)
+    book_open(im, d, 760, 980, w=280, h=86)
+    S.child(im, d, 480, 1490, h=450, cloth=(150, 160, 138))
+    S.caption(d, "余力学文 · 六", "四十七", ["非圣书　屏勿视　蔽聪明　坏心志",
+                                       "勿自暴　勿自弃　圣与贤　可驯致"], "全卷收在「可驯致」三字上")
+    S.seal(im); out(im, "047")
+
+
 if __name__ == "__main__":
     no = sys.argv[1]
     {"015": s015, "016": s016, "017": s017, "018": s018, "019": s019,
@@ -521,5 +656,7 @@ if __name__ == "__main__":
      "024": s024, "025": s025, "026": s026, "027": s027,
      "028": s028, "029": s029, "030": s030, "031": s031,
      "032": s032, "033": s033, "034": s034, "035": s035,
-     "036": s036, "037": s037, "038": s038, "039": s039}[no]()
+     "036": s036, "037": s037, "038": s038, "039": s039,
+     "040": s040, "041": s041, "042": s042, "043": s043,
+     "044": s044, "045": s045, "046": s046, "047": s047}[no]()
     print("ok", no)
