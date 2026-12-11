@@ -293,6 +293,7 @@ display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;
 .audtime{{flex:0 0 auto;font:13px/1 -apple-system,"PingFang SC",sans-serif;color:#6b6459;
 font-variant-numeric:tabular-nums}}
 .audiorow audio{{display:none}}
+.audnote{{margin:.35rem 0 0;font-size:.86em;line-height:1.6;color:#6b6152}}
 .cik{{display:flex;align-items:baseline;gap:12px;margin:8px 0 2px;flex-wrap:wrap}}
 .cik b{{font-size:19px;letter-spacing:.18em;color:#a6362c;font-weight:600}}
 .cik span{{font-size:13px;color:#6b6459;letter-spacing:.04em}}
@@ -412,6 +413,8 @@ def lesson_page(d, svg):
         for _old in _glob.glob(os.path.join(_root, "docs", "audio", f"lesson{no:03d}-v*.mp3")):
             os.remove(_old)
         audio_src = f"audio/{_name}"
+    _anote = d.get("audio_note")
+    _anote = (f'<div class="audnote">{_anote}</div>' if _anote else '')
     try:
         _ver = open(os.path.join(_root, "VERSION"), encoding="utf-8").read().strip()
     except Exception:
@@ -422,7 +425,7 @@ def lesson_page(d, svg):
       <div class="audbar"><i></i></div>
       <span class="audtime">--:--</span>
     </div>
-    <audio preload="metadata" src="{audio_src}?v={_ver}"></audio></div>
+    <audio preload="metadata" src="{audio_src}?v={_ver}"></audio>{_anote}</div>
 """ if has_audio else "")
 
     return f"""{HEAD.format(title=f'第{no:03d}课 {d["title"]} · 儿童版／家长版 · 润泽说 道可道之弟子规',

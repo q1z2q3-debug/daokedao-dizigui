@@ -108,7 +108,8 @@ LESSONS = [
           note="给家长的一句：这一节也在说大人。大人的朋友是什么人，孩子就以为「人应该这样」。",
       )),
 
-    L(no=42, title="余力学文 · 一", author="清 · 李毓秀", genre="三字韵语",
+    L(no=42, title="余力学文 · 一",
+        audio_note="「长浮华」的「长」读 zhǎng（增长），不是 cháng。跟读时按此读。", author="清 · 李毓秀", genre="三字韵语",
       ci_pai="余力学文", ci_ti="第一节", pian="八句",
       rhyme_note="八句四组：文、人；文、真；两句一韵，前四句戒「只学不做」，后四句戒「只做不学」",
       band="高段 八至十一岁", band_key="gao", sec=SEC_B,
