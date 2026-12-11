@@ -23,3 +23,7 @@ python3 scripts/embed_fonts.py      # 字体子集
 ## 许可
 
 正文、课页、释义、主图、书法栏：CC BY-NC-SA 4.0；`scripts/`：MIT。字体不随本库再授权（MaShanZheng、ZhiMangXing、LiuJianMaoCao、LongCang、ZCOOLXiaoWei、LXGW WenKai、Andika 各依其原许可）。
+
+## 安卓安装包
+
+[`docs/dl/daokedao-dizigui-v1.1.2.apk`](docs/dl/daokedao-dizigui-v1.1.2.apk)（20 MB，零权限，断网可读可听；校验见 [`docs/dl/SHA256SUMS.txt`](docs/dl/SHA256SUMS.txt)）。

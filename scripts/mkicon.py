@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""元曲 APK 图标：纸底 #F7F4EE、朱双圈 (163,72,54)、墨本字「曲」，按 5 档绘。
+"""弟子规 APK 图标：纸底 #F7F4EE、朱双圈 (163,72,54)、墨本字「曲」，按 5 档绘。
 
 用法：python3 scripts/mkicon.py <输出 res 目录>
 """
@@ -11,10 +11,10 @@ RED = (163, 72, 54, 255)
 INK = (34, 35, 31, 255)
 SIZES = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
 FONT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                    "assets", "fonts", "LXGWWenKai-Regular.ttf")
+                    "assets", "LXGWWenKai-Regular.ttf")
 
 
-def draw(size, foreground=False, glyph="曲"):
+def draw(size, foreground=False, glyph="规"):
     im = Image.new("RGBA", (size, size), (0, 0, 0, 0) if foreground else PAPER)
     d = ImageDraw.Draw(im)
     k = size / 192.0                      # 以 192 为基准

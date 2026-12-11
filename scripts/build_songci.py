@@ -19,7 +19,6 @@ from pinyin_tone_score import build as build_score  # noqa
 BOOK = "润泽说 道可道之弟子规 · 蒙学"
 CN = "〇一二三四五六七八九"
 
-
 def cn_num(n, width=3):
     s = "".join(CN[int(c)] for c in str(n))
     return "〇" * (width - len(s)) + s
@@ -534,13 +533,13 @@ def apk_block():
     """首页下载块：包与 SUMS 都在 docs/dl 时才出；APK 灌资产时按标记剥除。"""
     import os
     ver = open(os.path.join(os.path.dirname(DOCS), "VERSION"), encoding="utf-8").read().strip()
-    name = f"daokedao-yuanqu-v{ver}.apk"
+    name = f"daokedao-dizigui-v{ver}.apk"
     path = os.path.join(DOCS, "dl", name)
     if not os.path.exists(path):
         return ""
     mb = os.path.getsize(path) / 1048576
     return (f'<!-- apk-dl:start -->\n<div class="apkdl"><p><b>安卓离线包</b>'
-            f'　<a href="dl/{name}">{name}</a>　{mb:.1f} MB　'
+            f'　<a href="dl/{name}">{name}</a>　{mb:.0f} MB　'
             f'<a href="dl/SHA256SUMS.txt">SHA256</a></p>'
             f'<p class="small">零权限，断网可读：全卷课页、朗诵与全部主图、书法栏都在包内。</p></div>\n'
             f'<!-- apk-dl:end -->')
@@ -573,6 +572,7 @@ def index_page(lessons):
 <p>每课三层：原文栏八句，拼音一行、汉字一行逐字对齐，三字一顿、两句一停；儿童版说这一节在讲哪件事、今天做一件、认三个字；家长版讲这一节为什么排在这里、它接着《论语》哪一句、家长怎么做才不把这条讲成压人的规矩。凡涉「挞无怨」「丧三年」一类旧礼，页上另立「分寸与边界」，不删原文，也不照旧礼硬讲。</p>
 </div>
 
+{apk}
 <div class="meta chips">
   <span class="chip-label">按年龄看</span>
   <button class="chip on" data-band="all">全部 · {total} 课</button>
@@ -594,7 +594,6 @@ def index_page(lessons):
   <tr><td class="k">四</td><td>做一件</td><td>儿童版「三件事」只挑一件，当天做完；做完不夸孝顺，只说「我做了」。</td></tr>
 </table>
 
-{apk}
 <footer><span>{BOOK}<img class="sealmark" src="seal.svg" alt="润泽印"></span><span>全卷四十七课 · 跟读音频 47 课 · <a href="mulu.html" style="color:#9b2d20">目录</a> <a href="tongdu.html" style="color:#9b2d20">连读</a> <a href="fulu.html" style="color:#9b2d20">附册</a></span></footer>
 </div>
 <script>
