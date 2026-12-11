@@ -7,7 +7,7 @@
 要点：
 - alimiter 必带 level=false，否则削波（听着像乱码）；
 - 跟读留白 2.0–2.4 秒，短了孩子跟不上，长了孩子走神；
-- 只做 atempo=0.98 的微调，不大幅拉长；
+- 只做 atempo=0.92 的微调，不大幅拉长；
 - 前后各留 0.5 / 1.6 秒，成片峰值 ≤ −1.4 dBFS。
 """
 import os, subprocess, sys, tempfile
@@ -56,7 +56,7 @@ def main():
     os.makedirs(os.path.join(ROOT, "音频"), exist_ok=True)
     out = os.path.join(ROOT, "音频", f"第{int(no):03d}课-{title}-朗诵.mp3")
     run("ffmpeg", "-v", "error", "-y", "-i", joined,
-        "-af", "highpass=70,atempo=0.98,volume=4dB,alimiter=limit=0.85:level=false",
+        "-af", "highpass=70,atempo=0.92,volume=4dB,alimiter=limit=0.85:level=false",
         "-ar", "44100", "-ac", "1", "-b:a", "96k", out)
     dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                           "-of", "csv=p=0", out], capture_output=True, text=True)
