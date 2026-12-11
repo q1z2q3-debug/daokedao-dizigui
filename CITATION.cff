@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "引用本卷请用下列信息。"
 title: "润泽说 道可道之弟子规"
 type: book
-version: 1.0.0
+version: 1.0.7
 date-released: 2026-12-11
 repository-code: "https://github.com/q1z2q3-debug/daokedao-dizigui"
 url: "https://q1z2q3-debug.github.io/daokedao-dizigui/"
