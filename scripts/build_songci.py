@@ -595,7 +595,7 @@ def index_page(lessons):
 </table>
 
 {apk}
-<footer><span>{BOOK}<img class="sealmark" src="seal.svg" alt="润泽印"></span><span>全卷四十七课 · 首批八课已上 · <a href="mulu.html" style="color:#9b2d20">目录</a></span></footer>
+<footer><span>{BOOK}<img class="sealmark" src="seal.svg" alt="润泽印"></span><span>全卷四十七课 · 跟读音频 47 课 · <a href="mulu.html" style="color:#9b2d20">目录</a> <a href="fulu.html" style="color:#9b2d20">附册</a></span></footer>
 </div>
 <script>
 (function(){{
