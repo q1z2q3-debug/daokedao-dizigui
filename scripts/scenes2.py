@@ -377,10 +377,149 @@ def s031():
     S.seal(im); out(im, "031")
 
 
+
+# ---------------------------------------------------------------- 泛爱众新物
+def umbrella(im, d, cx, cy, r=260, col=(150, 166, 176)):
+    """一把撑开的伞：伞面、伞骨、伞柄。"""
+    d.pieslice([cx - r, cy - r * 0.55, cx + r, cy + r * 0.55], 180, 360, fill=col)
+    S.ink(d, [(cx - r, cy), (cx, cy - r * 0.55), (cx + r, cy)], 5, S.INK, seed=501)
+    for i in range(-3, 4):
+        S.ink(d, [(cx, cy - r * 0.55), (cx + i * r / 3.2, cy)], 2, (110, 124, 136), seed=502 + i, amp=1)
+    d.line([(cx, cy), (cx, cy + r * 0.62)], fill=(120, 92, 62), width=8)
+    d.arc([cx - 26, cy + r * 0.52, cx - 2, cy + r * 0.72], 0, 180, fill=(120, 92, 62), width=6)
+
+
+def qin(im, d, cx, y, w=420):
+    """琴：一块长板、七弦、两个岳山。"""
+    S.shadow_blob(im, cx, y + 14, w * 0.5, a=22)
+    pts = [(cx - w / 2, y - 26), (cx + w / 2, y - 30), (cx + w / 2 + 10, y + 10), (cx - w / 2 + 10, y + 10)]
+    S.poly(im, d, pts, (120, 88, 56), S.INK, 4, seed=511)
+    for i in range(7):
+        yy = y - 22 + i * 4
+        d.line([(cx - w / 2 + 14, yy), (cx + w / 2 - 6, yy - 2)], fill=(222, 206, 178), width=2)
+    for xx in (cx - w * 0.34, cx + w * 0.30):
+        d.line([(xx, y - 30), (xx, y - 8)], fill=(88, 62, 40), width=5)
+
+
+def basket(im, d, cx, y, w=180, h=120):
+    """一只提篮：篮身、提梁、编纹。"""
+    S.shadow_blob(im, cx, y + h * 0.5, w * 0.6, a=24)
+    body = [(cx - w / 2, y - h / 2), (cx + w / 2, y - h / 2),
+            (cx + w / 2 - 18, y + h / 2), (cx - w / 2 + 18, y + h / 2)]
+    S.poly(im, d, body, (196, 158, 106), S.INK, 4, seed=521)
+    for i in range(5):
+        yy = y - h / 2 + (i + 1) * h / 6
+        S.ink(d, [(cx - w / 2 + 8, yy), (cx + w / 2 - 8, yy - 2)], 2, (150, 116, 78), seed=522 + i, amp=1)
+    d.arc([cx - w / 2, y - h / 2 - 70, cx + w / 2, y - h / 2 + 40], 180, 360, fill=(150, 116, 78), width=7)
+
+
+def palm(im, d, cx, cy, r=18):
+    d.ellipse([cx - r, cy - r * 0.8, cx + r, cy + r * 0.8], fill=(198, 162, 136))
+
+
+def s032():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1140)
+    umbrella(im, d, 660, 740, r=310, col=(150, 170, 154))
+    d.line([(660, 1000), (660, 1215)], fill=(120, 92, 62), width=8)
+    palm(im, d, 668, 1212, 15)
+    S.child(im, d, 540, 1480, h=470, cloth=(176, 132, 104), seed=81)
+    S.child(im, d, 790, 1480, h=470, cloth=(120, 136, 156), seed=82)
+    S.caption(d, "泛爱众 · 一", "三十二", ["凡是人　皆须爱　天同覆　地同载",
+                                       "行高者　名自高　人所重　非貌高"], "一把伞，两个孩子")
+    S.seal(im); out(im, "032")
+
+
+def s033():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1110)
+    S.table(im, d, 720, 1040, w=540, h=150)
+    qin(im, d, 720, 960, w=430)
+    S.child(im, d, 420, 1470, h=450, cloth=(150, 160, 138))
+    S.ink(d, [(520, 1210), (620, 1160), (660, 1020)], 12, (150, 160, 138), seed=541)
+    palm(im, d, 668, 1012, 17)
+    S.caption(d, "泛爱众 · 二", "三十三", ["才大者　望自大　人所服　非言大",
+                                       "己有能　勿自私　人所能　勿轻訾"], "琴在桌上，手在弦上")
+    S.seal(im); out(im, "033")
+
+
+def s034():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1120)
+    S.door(im, d, 90, 260, w=420, h=820)
+    S.table(im, d, 880, 1020, w=380, h=140)
+    S.cup(im, d, 830, 962, r=24)
+    S.cup(im, d, 930, 962, r=24)
+    S.child(im, d, 640, 1470, h=450, cloth=(176, 132, 104))
+    S.ink(d, [(660, 1150), (760, 1080)], 12, (176, 132, 104), seed=551)
+    palm(im, d, 772, 1072, 16)
+    S.caption(d, "泛爱众 · 三", "三十四", ["勿谄富　勿骄贫　勿厌故　勿喜新",
+                                       "人不闲　勿事搅　人不安　勿话扰"], "门口来客，两只杯一个手势")
+    S.seal(im); out(im, "034")
+
+
+def s035():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1120)
+    S.table(im, d, 760, 1060, w=440, h=140)
+    paper_slip(im, d, 700, 940, w=170, h=120)
+    S.child(im, d, 460, 1470, h=450, cloth=(150, 166, 176))
+    S.child(im, d, 1000, 1470, h=450, cloth=(176, 132, 104), seed=84)
+    S.ink(d, [(560, 1180), (650, 1090)], 11, (150, 166, 176), seed=561)
+    palm(im, d, 660, 1082, 16)
+    S.caption(d, "泛爱众 · 四", "三十五", ["人有短　切莫揭　人有私　切莫说",
+                                       "道人善　即是善　人知之　愈思勉"], "一张纸，两个人的手都没伸过去")
+    S.seal(im); out(im, "035")
+
+
+def s036():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1110)
+    S.person(im, d, 560, 1470, h=600, cloth=(104, 96, 84), back=False)
+    S.person(im, d, 900, 1470, h=580, cloth=(124, 112, 96), back=True)
+    S.caption(d, "泛爱众 · 五", "三十六", ["扬人恶　即是恶　疾之甚　祸且作",
+                                       "善相劝　德皆建　过不规　道两亏"], "两把凳子，说话要私下说")
+    S.seal(im); out(im, "036")
+
+
+def s037():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1120)
+    S.table(im, d, 760, 1050, w=520, h=150)
+    plate(im, d, 640, 962, r=80)
+    plate(im, d, 880, 962, r=80)
+    veg(im, d, 640, 946, n=5, col=(176, 118, 72))
+    veg(im, d, 880, 950, n=7, col=(186, 132, 84))
+    S.child(im, d, 430, 1470, h=450, cloth=(150, 160, 138))
+    S.caption(d, "泛爱众 · 六", "三十七", ["凡取与　贵分晓　与宜多　取宜少",
+                                       "将加人　先问己　己不欲　即速已"], "两盘果子，多的一盘推给客人")
+    S.seal(im); out(im, "037")
+
+
+def s038():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1120)
+    S.person(im, d, 900, 1460, h=620, cloth=(112, 122, 134), back=False)
+    basket(im, d, 720, 1120, w=180, h=110)
+    S.child(im, d, 480, 1470, h=450, cloth=(176, 132, 104))
+    S.ink(d, [(560, 1180), (660, 1140)], 12, (176, 132, 104), seed=571)
+    palm(im, d, 672, 1136, 16)
+    S.caption(d, "泛爱众 · 七", "三十八", ["恩欲报　怨欲忘　报怨短　报恩长",
+                                       "待婢仆　身贵端　虽贵端　慈而宽"], "一篮东西，双手接过来")
+    S.seal(im); out(im, "038")
+
+
+def s039():
+    im = S.canvas(); d = ImageDraw.Draw(im); S.room(im, d, floor_y=1110)
+    S.table(im, d, 760, 1180, w=460, h=110)
+    S.cup(im, d, 700, 1150, r=20)
+    S.cup(im, d, 820, 1150, r=20)
+    S.person(im, d, 500, 1460, h=600, cloth=(104, 96, 84), back=False)
+    S.person(im, d, 1000, 1460, h=600, cloth=(124, 112, 96), back=True)
+    S.caption(d, "泛爱众 · 八", "三十九", ["势服人　心不然　理服人　方无言"],
+              "两个人平坐，一杯水各自喝完——势章收在理上")
+    S.seal(im); out(im, "039")
+
+
 if __name__ == "__main__":
     no = sys.argv[1]
     {"015": s015, "016": s016, "017": s017, "018": s018, "019": s019,
      "020": s020, "021": s021, "022": s022, "023": s023,
      "024": s024, "025": s025, "026": s026, "027": s027,
-     "028": s028, "029": s029, "030": s030, "031": s031}[no]()
+     "028": s028, "029": s029, "030": s030, "031": s031,
+     "032": s032, "033": s033, "034": s034, "035": s035,
+     "036": s036, "037": s037, "038": s038, "039": s039}[no]()
     print("ok", no)
