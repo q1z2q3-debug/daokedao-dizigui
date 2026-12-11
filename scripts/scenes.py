@@ -118,8 +118,81 @@ def s008():
     S.seal(im); out(im, "008")
 
 
+def s009():
+    im = S.canvas(9); d = ImageDraw.Draw(im); S.room(d, floor_y=1180)
+    S.window(d, x=420, y=300, w=460, h=400)
+    S.child(d, 470, 1500, h=470, col=(150, 164, 176))
+    S.child(d, 840, 1500, h=390, col=(190, 150, 120))
+    d.ellipse([610, 1330, 700, 1418], fill=(214, 178, 116), outline=(58, 48, 40), width=4)
+    d.line([(618, 1374), (692, 1374)], fill=(58, 48, 40), width=3)
+    S.caption(d, "出则弟 · 一", "九", ["兄道友　弟道恭　兄弟睦　孝在中",
+                                  "财物轻　怨何生　言语忍　忿自泯"], "一个球分两半，一半也是整的")
+    S.seal(im); out(im, "009")
+
+
+def s010():
+    im = S.canvas(10); d = ImageDraw.Draw(im); S.room(d, floor_y=1200)
+    S.table(d, 700, 1120, w=620)
+    for i, cx in enumerate((480, 700, 920)):
+        S.bowl(d, cx, 1112, r=30, col=(206, 190, 168))
+        d.line([(cx + 40, 1102), (cx + 92, 1082)], fill=(58, 48, 40), width=5)
+    S.person(d, 300, 1200, h=560, col=(120, 112, 100))
+    S.caption(d, "出则弟 · 二", "十", ["或饮食　或坐走　长者先　幼者后",
+                                  "长呼人　即代叫　人不在　己即到"], "三副碗筷，先让最年长的人动筷")
+    S.seal(im); out(im, "010")
+
+
+def s011():
+    im = S.canvas(11); d = ImageDraw.Draw(im); S.room(d, floor_y=1240)
+    d.rectangle([0, 980, 1328, 1240], fill=(206, 186, 158))
+    for i in range(5):
+        d.line([(60 + i * 280, 990), (60 + i * 280, 1232)], fill=(180, 160, 132), width=3)
+    S.person(d, 1010, 1240, h=740, col=(112, 106, 96))
+    S.child(d, 520, 1330, h=400, col=(184, 132, 108))
+    d.arc([430, 1080, 610, 1120], 200, 340, fill=(58, 48, 40), width=3)
+    S.caption(d, "出则弟 · 三", "十一", ["称尊长　勿呼名　对尊长　勿见能",
+                                     "路遇长　疾趋揖　长无言　退恭立"], "路上遇见，快两步、停一停")
+    S.seal(im); out(im, "011")
+
+
+def s012():
+    im = S.canvas(12); d = ImageDraw.Draw(im); S.room(d, floor_y=1200)
+    S.chair(d, 860, 1200, w=210, h=260)
+    S.child(d, 480, 1200, h=430, col=(172, 160, 132))
+    S.caption(d, "出则弟 · 四", "十二", ["骑下马　乘下车　过犹待　百步余",
+                                      "长者立　幼勿坐　长者坐　命乃坐"], "长辈坐下了，孩子还站着")
+    S.seal(im); out(im, "012")
+
+
+def s013():
+    im = S.canvas(13); d = ImageDraw.Draw(im); S.room(d, floor_y=1180)
+    S.window(d, x=120, y=300, w=380, h=380)
+    S.table(d, 700, 1090, w=450)
+    S.person(d, 320, 1180, h=640, col=(116, 110, 100))
+    S.child(d, 1030, 1180, h=360, col=(184, 140, 112))
+    d.arc([380, 940, 560, 980], 190, 350, fill=(58, 48, 40), width=3)
+    S.caption(d, "出则弟 · 五", "十三", ["尊长前　声要低　低不闻　却非宜",
+                                     "进必趋　退必迟　问起对　视勿移"], "一个问，一个答；声低，眼看人")
+    S.seal(im); out(im, "013")
+
+
+def s014():
+    im = S.canvas(14); d = ImageDraw.Draw(im); S.room(d, floor_y=1230)
+    S.chair(d, 380, 1230, w=190, h=250)
+    S.chair(d, 980, 1230, w=190, h=250)
+    S.person(d, 300, 1230, h=520, col=(120, 112, 102))
+    S.child(d, 1060, 1300, h=350, col=(186, 138, 110))
+    for i in range(3):
+        S.bowl(d, 620 + i * 60, 1200, r=22, col=(204, 188, 164))
+    S.caption(d, "出则弟 · 六", "十四", ["事诸父　如事父　事诸兄　如事兄"],
+              "把自家学的那一份敬，端到别人家的桌上")
+    S.seal(im); out(im, "014")
+
+
 if __name__ == "__main__":
     no = sys.argv[1] if len(sys.argv) > 1 else "001"
     {"001": s001, "002": s002, "003": s003, "004": s004,
-     "005": s005, "006": s006, "007": s007, "008": s008}[no]()
+     "005": s005, "006": s006, "007": s007, "008": s008,
+     "009": s009, "010": s010, "011": s011, "012": s012,
+     "013": s013, "014": s014}[no]()
     print("ok", no)
