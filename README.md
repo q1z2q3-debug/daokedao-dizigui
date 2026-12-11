@@ -4,13 +4,15 @@
 
 - 站点：https://q1z2q3-debug.github.io/daokedao-dizigui/
 - 章节：总叙（001）／入则孝（002–008）／出则弟（009–014）／谨（015–023）／信（024–031）／泛爱众（032–039）／亲仁（040–041）／余力学文（042–047）
-- 进度：001–014 已上线（总叙、入则孝、出则弟），余下 015–047 按章续推。
+- 进度：001–023 已上线（总叙、入则孝、出则弟、谨），余下 024–047 按章续推。
+- 图法：001–014 为 v1（`scripts/dzg_scene.py`）；015 起为 v2（`scripts/dzg_scene2.py`，透视＋厚度＋影子＋光＋褶）。
 - 体例：见 `book/选目.md`。凡涉旧礼处，页上另立「分寸与边界」。
 
 ## 构建
 
 ```bash
-python3 scripts/scenes.py 001      # 主图（docs/img/lessonNNN.jpg）
+python3 scripts/scenes.py 001      # 主图 v1（001–014）
+python3 scripts/scenes2.py 015     # 主图 v2（015 起）
 python3 scripts/do_calligraphy.py  # 书法栏（docs/img/shufaNNN.svg）
 python3 scripts/build_songci.py     # 课页与首页
 python3 scripts/build_toc.py        # 目录
